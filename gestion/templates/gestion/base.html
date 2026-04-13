@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Alke Wallet{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #f0f4f8; color: #333; }
+        nav { background: linear-gradient(135deg, #1a237e, #283593); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: white; text-decoration: none; margin-left: 1rem; }
+        .nav-brand { font-size: 1.3rem; font-weight: bold; color: #90caf9 !important; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .btn { padding: 0.5rem 1.2rem; border: none; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 0.9rem; }
+        .btn-primary { background: #1565c0; color: white; }
+        .btn-primary:hover { background: #0d47a1; }
+        .btn-success { background: #2e7d32; color: white; }
+        .btn-success:hover { background: #1b5e20; }
+        .btn-danger { background: #c62828; color: white; }
+        .btn-danger:hover { background: #b71c1c; }
+        .btn-warning { background: #f57f17; color: white; }
+        .card { background: white; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.3rem; font-weight: bold; color: #555; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem; }
+        .error { color: #c62828; font-size: 0.85rem; margin-top: 0.2rem; }
+        .alert { padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; background: #ffebee; color: #c62828; border-left: 4px solid #c62828; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        .stat-card { background: linear-gradient(135deg, #1565c0, #1976d2); color: white; border-radius: 10px; padding: 1.2rem; text-align: center; }
+        .stat-card h3 { font-size: 1.8rem; margin: 0.3rem 0; }
+        .stat-card p { opacity: 0.85; font-size: 0.9rem; }
+        .badge { padding: 0.2rem 0.7rem; border-radius: 12px; font-size: 0.78rem; font-weight: bold; }
+        .badge-deposito { background: #e8f5e9; color: #2e7d32; }
+        .badge-retiro { background: #ffebee; color: #c62828; }
+        .badge-transferencia { background: #e3f2fd; color: #1565c0; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #f5f5f5; padding: 0.7rem; text-align: left; border-bottom: 2px solid #ddd; }
+        td { padding: 0.7rem; border-bottom: 1px solid #eee; }
+        h1, h2 { margin-bottom: 1rem; color: #1a237e; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'cliente_dashboard' %}" class="nav-brand">💳 Alke Wallet</a>
+        <div>
+            {% if user.is_authenticated %}
+                <span style="color:#90caf9">Hola, {{ user.get_full_name|default:user.username }}</span>
+                <form method="post" action="{% url 'logout' %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger" style="margin-left:1rem">Cerrar sesión</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Iniciar sesión</a>
+                <a href="{% url 'register' %}">Registrarse</a>
+            {% endif %}
+        </div>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

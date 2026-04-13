@@ -1,0 +1,21 @@
+{% extends 'gestion/base.html' %}
+{% block title %}Nueva Cuenta - Alke Wallet{% endblock %}
+{% block content %}
+<div class="card" style="max-width:500px; margin:0 auto">
+    <h2>Abrir Nueva Cuenta</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <span class="error">{{ field.errors.0 }}</span>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-success">Abrir Cuenta</button>
+        <a href="{% url 'cliente_dashboard' %}" style="margin-left:1rem">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

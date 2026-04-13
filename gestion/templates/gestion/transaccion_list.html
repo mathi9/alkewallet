@@ -1,0 +1,47 @@
+{% extends 'gestion/base.html' %}
+{% block title %}Transacciones - Alke Wallet{% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center">
+    <h1>Mis Transacciones</h1>
+    <a href="{% url 'transaccion_create' %}" class="btn btn-primary">+ Nueva</a>
+</div>
+
+<div class="card" style="margin-bottom:1rem">
+    <strong>Filtrar por tipo:</strong>
+    <a href="{% url 'transaccion_list' %}" class="btn btn-primary" style="margin-left:0.5rem">Todas</a>
+    <a href="?tipo=deposito" class="btn btn-success" style="margin-left:0.5rem">Depósitos</a>
+    <a href="?tipo=retiro" class="btn btn-danger" style="margin-left:0.5rem">Retiros</a>
+    <a href="?tipo=transferencia" class="btn btn-warning" style="margin-left:0.5rem">Transferencias</a>
+</div>
+
+{% if transacciones %}
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Cuenta Origen</th>
+                <th>Cuenta Destino</th>
+                <th>Monto</th>
+                <th>Descripción</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in transacciones %}
+            <tr>
+                <td><span class="badge badge-{{ t.tipo }}">{{ t.get_tipo_display }}</span></td>
+                <td>{{ t.cuenta_origen.numero_cuenta }}</td>
+                <td>{{ t.cuenta_destino.numero_cuenta|default:"-" }}</td>
+                <td>${{ t.monto }}</td>
+                <td>{{ t.descripcion|default:"-" }}</td>
+                <td>{{ t.fecha|date:"d/m/Y H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <div class="card"><p style="color:#999">No hay transacciones {% if tipo_actual %}de este tipo {% endif %}aún.</p></div>
+{% endif %}
+{% endblock %}

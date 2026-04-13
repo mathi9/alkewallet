@@ -1,0 +1,84 @@
+{% extends 'gestion/base.html' %}
+{% block title %}Dashboard - Alke Wallet{% endblock %}
+{% block content %}
+<h1>Mi Billetera</h1>
+
+<div class="grid">
+    <div class="stat-card">
+        <p>Saldo Total</p>
+        <h3>${{ resumen.total_saldo|default:"0.00" }}</h3>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #2e7d32, #388e3c)">
+        <p>Cuentas Activas</p>
+        <h3>{{ resumen.total_cuentas|default:"0" }}</h3>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #6a1b9a, #7b1fa2)">
+        <p>Transacciones</p>
+        <h3>{{ total_transacciones }}</h3>
+    </div>
+</div>
+
+<div style="display:flex; justify-content:space-between; align-items:center">
+    <h2>Mis Cuentas</h2>
+    <a href="{% url 'cuenta_create' %}" class="btn btn-success">+ Nueva Cuenta</a>
+</div>
+
+{% if cuentas %}
+    {% for cuenta in cuentas %}
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+            <div>
+                <strong>{{ cuenta.get_tipo_display }}</strong>
+                <span style="color:#666; margin-left:1rem">N°: {{ cuenta.numero_cuenta }}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:1rem">
+                <strong style="font-size:1.2rem; color:#1a237e">${{ cuenta.saldo }}</strong>
+                <form method="post" action="{% url 'cuenta_delete' cuenta.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('¿Eliminar cuenta?')">Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card">
+        <p style="color:#999">No tienes cuentas aún. ¡Crea una!</p>
+    </div>
+{% endif %}
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem">
+    <h2>Últimas Transacciones</h2>
+    <div>
+        <a href="{% url 'transaccion_create' %}" class="btn btn-primary">+ Nueva Transacción</a>
+        <a href="{% url 'transaccion_list' %}" class="btn btn-warning" style="margin-left:0.5rem">Ver todas</a>
+    </div>
+</div>
+
+{% if transacciones %}
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Cuenta Origen</th>
+                <th>Monto</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in transacciones %}
+            <tr>
+                <td><span class="badge badge-{{ t.tipo }}">{{ t.get_tipo_display }}</span></td>
+                <td>{{ t.cuenta_origen.numero_cuenta }}</td>
+                <td>${{ t.monto }}</td>
+                <td>{{ t.fecha|date:"d/m/Y H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <div class="card"><p style="color:#999">No hay transacciones aún.</p></div>
+{% endif %}
+{% endblock %}
